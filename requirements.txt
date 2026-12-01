@@ -1,0 +1,17 @@
+Django>=4.2,<7
+Pillow>=10.1
+pypdf>=4.0
+# Optional but recommended (voice-over + Urdu text in video frames)
+gTTS>=2.5
+arabic-reshaper>=3.0
+python-bidi>=0.4.2
+psycopg2-binary>=2.9   # PostgreSQL driver (not needed if DB_ENGINE=sqlite)
+reportlab>=4.0         # PDF report export (optional)
+python-dotenv>=1.0
+# OCR for scanned PDFs (also install the Tesseract program: Windows `winget install UB-Mannheim.TesseractOCR`, Ubuntu `sudo apt install tesseract-ocr`)
+pypdfium2>=4.30
+pytesseract>=0.3.10
+# 3D model generation (procedural lathe / sweep / parametric), simulation (4D) and adaptive learning
+numpy>=1.26
+scipy>=1.11            # RK45 (solve_ivp) for heart / circuit simulations; the app falls back to its own RK4 if missing
+# optional extras:  trimesh (GLB export of generated models), pybullet (rigid-body collisions), sentence-transformers (embedding topic match)

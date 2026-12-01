@@ -1,0 +1,17 @@
+{% extends "immersive/base.html" %}{% block title %}Revise{% endblock %}
+{% block content %}
+<div class="pagehead"><div class="grow"><div class="eyebrow" style="margin:0">Practice</div><h1>Revise</h1>
+<p class="muted">Questions you should see again come first, then ones that match your level. This is practice: it never changes your marks.</p></div></div>
+{% if results %}
+<section class="card"><h2>Your answers</h2>
+{% for r in results %}<div class="msg {% if r.ok %}success{% else %}error{% endif %}" style="margin:8px 0"><b>{{ r.q.text }}</b><br>{% if r.ok %}Correct ✔{% else %}Not yet. The right answer: <b>{{ r.answer }}</b>{% endif %}{% if r.q.explanation %}<br><small>{{ r.q.explanation }}</small>{% endif %}</div>{% endfor %}
+<a class="btn primary" href="{% url 'revise' %}">Practise more</a></section>
+{% elif questions %}
+<form method="post">{% csrf_token %}<section class="card">
+{% for q in questions %}<input type="hidden" name="qid" value="{{ q.pk }}"><div style="margin:14px 0"><b>{{ forloop.counter }}. {{ q.text }}</b><small class="muted"> — {{ q.lesson.title }}</small>
+{% for o in q.options %}<label class="optrow" style="display:block;margin:4px 0"><input type="radio" name="q{{ q.pk }}" value="{{ forloop.counter0 }}" required> {{ o }}</label>{% endfor %}</div>{% endfor %}
+<button class="btn primary" type="submit">Check my answers</button></section></form>
+{% else %}<section class="card"><p>Nothing to revise yet. Finish a lesson quiz first, then come back.</p></section>{% endif %}
+{% if mastery %}<section class="card" style="margin-top:16px"><h2>Topic mastery</h2><table><tr><th>Topic</th><th>Mastery</th></tr>
+{% for m in mastery %}<tr><td>{{ m.lesson.title }}</td><td>{{ m.percent }}% · {{ m.label }}</td></tr>{% endfor %}</table></section>{% endif %}
+{% endblock %}
