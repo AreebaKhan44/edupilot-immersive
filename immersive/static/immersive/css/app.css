@@ -7,9 +7,13 @@ a{color:var(--primary);text-decoration:none}a:hover{text-decoration:underline}
 .app{display:flex;min-height:100vh}
 /* sidebar */
 .sidebar{background:linear-gradient(185deg,#091640 0%,#0b2159 55%,#0f2a73 100%);color:#e8efff;width:256px;min-width:256px;padding:22px 14px 18px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;overflow:auto}
-.brand{display:flex;align-items:center;gap:12px;padding:0 10px 22px;font-size:22px;font-weight:800;letter-spacing:-.5px;line-height:1.05}
+/* .brand{display:flex;align-items:center;gap:12px;padding:0 10px 22px;font-size:22px;font-weight:800;letter-spacing:-.5px;line-height:1.05}
 .brandmark{width:42px;height:42px;display:grid;place-items:center;background:linear-gradient(135deg,#4f7bff,#8a62e3);border-radius:13px;box-shadow:0 8px 20px rgba(79,123,255,.35);color:#fff}
-.brand small{display:block;color:#a9b9dd;font-size:10px;text-transform:uppercase;letter-spacing:3px;font-weight:600;margin-top:2px}
+.brand small{display:block;color:#a9b9dd;font-size:10px;text-transform:uppercase;letter-spacing:3px;font-weight:600;margin-top:2px} */
+
+.brand{display:flex;justify-content:center;align-items:center;padding:0 10px 20px}
+.brand:hover{text-decoration:none}
+.brand img{width:160px;height:160px;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 0 3px rgba(255,255,255,.12)}
 .sidebar a.nav{color:#b4c4e6;font-size:13.5px;padding:11px 13px;border-radius:12px;display:flex;align-items:center;gap:13px;font-weight:500;transition:background .15s,color .15s}
 .sidebar a.nav:hover{background:rgba(255,255,255,.07);color:#fff;text-decoration:none}
 .sidebar a.nav.on{background:linear-gradient(90deg,#2f55e8,#4468f2);color:#fff;font-weight:600;box-shadow:0 8px 18px rgba(47,85,232,.35)}
@@ -130,8 +134,6 @@ table.t th{background:#f4f7fd;font-size:11px;letter-spacing:.05em;color:#5b6b86}
 .work .meta{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:12.5px}.work .meta span{display:inline-flex;align-items:center;gap:6px}
 .work .tile{width:56px;height:56px;border-radius:16px}
 .status{font-size:12px;font-weight:700;padding:6px 16px;border-radius:9px;background:#e1f6ec;color:#0b8a54}.status.off{background:#eef1f8;color:#67768e}.status.late{background:#ffe9ee;color:#d43b4d}.status.todo{background:#fff1d9;color:#a96a0b}
-
-
 
 /* ---- 3D viewer: pictures, plan, accessibility ---- */
 @font-face{font-family:"Noto Naskh Arabic";src:url("../fonts/NotoNaskhArabic-Regular.ttf");font-weight:400}

@@ -60,7 +60,12 @@
 {% with u=request.resolver_match.url_name kind=request.GET.kind %}
 <div class="app">
 <aside class="sidebar">
- <div class="brand"><span class="brandmark"><svg class="ic lg"><use href="#i-{% if teacher %}vr{% else %}school{% endif %}"/></svg></span><span>EduPilot<small>Immersive</small></span></div>
+ <!-- <div class="brand"><span class="brandmark"><svg class="ic lg"><use href="#i-{% if teacher %}vr{% else %}school{% endif %}"/></svg></span><span>EduPilot<small>Immersive</small></span></div>
+
+  -->
+ <a class="brand" href="{% url 'dashboard' %}">
+  <img src="{% static 'img/immersive-logo.jpeg' %}" alt="EduPilot Immersive">
+</a>
  {% if user.is_authenticated %}
  <a class="nav {% if u == 'dashboard' %}on{% endif %}" href="{% url 'dashboard' %}"><svg class="ic"><use href="#i-home"/></svg>Dashboard</a>
  {% if teacher %}<a class="nav {% if u == 'book_create' or u == 'book_detail' %}on{% endif %}" href="{% url 'book_create' %}"><svg class="ic"><use href="#i-plus"/></svg>New book → lessons</a>{% endif %}
